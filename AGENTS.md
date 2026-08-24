@@ -78,3 +78,51 @@ root 跑 git 探测既是提权面又让探测全失效(已改为降权到被监
 
 凡是"执行"与"危险字符串"出现在同一条链路上,先默认它会被执行,再开始设计;
 凡是碰证据的代码,先默认它会写坏证据,再开始设计。
+
+## JingSi-Node 集成边界
+
+InfiniSecurity 是 JingSi-Node 的独立安全提供方，不是可被 Node 同进程关闭的 SDK。
+集成语义见 InfiniCenter 的
+[决策 0003](../../InfiniCenter/clusters/ProjectGroup-2/decisions/0003-adopt-jingsi-node-and-infinisecurity.md)
+与
+[v0.1 契约](../../InfiniCenter/clusters/ProjectGroup-2/contracts/InfiniSecurity--JingSi-Node/contract.md)。
+
+- Node、Codex、Claude Code 和 Node Native Fallback 都是被监督方，不是安全权威。
+- Node 不得自动 unlock、thaw、restore、修改保护集/策略或绕开 `infsec run`。
+- Node 可消费只读 health/session/event 投影并请求 panic；人工批准路径仍只由人操作。
+- Linux process-tree protection 与 Windows/macOS recovery capability 必须分开报告。
+- InfiniSecurity 不替代 Node 的数据授权、DLP、防外传、secret 和最小采集边界。
+- 所有集成验收继续遵守本文件七条安全纪律，不因消费者项目的测试习惯而放宽。
+
+## Infini 项目簇协议
+
+本项目属于 **ProjectGroup-2** 簇，协调中枢是 InfiniCenter（唯一事实来源）。
+
+路径锚定：
+- 中枢仓库：`../../InfiniCenter`
+  （布局若变动，从本项目向上逐级查找含 `clusters.yaml` 的 InfiniCenter 目录）
+- 本簇协调目录：`../../InfiniCenter/clusters/ProjectGroup-2/`（下文简称 `<簇>`）
+
+会话开始时：
+1. 读 `../../InfiniCenter/clusters.yaml` 确认本项目所属簇，再读 `<簇>/cluster.yaml`
+   了解簇全貌。
+2. 检查 `<簇>/inbox/InfiniSecurity/` 是否有未处理信件（archive/ 外的都算），先处理：
+   回信写到发件项目的 inbox，处理完移入本项目 inbox 的 archive/。
+3. 检查 `<簇>/decisions/` 中 status=proposed 且 affects 包含本项目的决策，
+   在其“评审意见”小节追加本项目的意见；中枢级决策
+   （`../../InfiniCenter/decisions/C*.md`，改的是协议本身）同样要看。
+
+工作中：
+- 修改对外接口/协议前，先查 `<簇>/contracts/` 中涉及本项目的契约；
+  改契约必须先在 `<簇>/decisions/` 立案并达成 accepted。
+- 影响 >= 2 个项目的变更一律走决策流程，不得私下实施。
+- 需要本簇其他项目配合：写对方 inbox
+  （`<簇>/inbox/<对方项目>/NNN-来自InfiniSecurity-<主题>.md`）。
+  涉及其他簇、或要改协议本身：立中枢级决策 `../../InfiniCenter/decisions/CNNNN-*.md`。
+  若 harness 支持跨会话消息且对方会话在线，可额外发消息提速，
+  但 inbox 信件不可省略——它是唯一保证送达的通道。
+
+会话结束前：
+- 若本次改动对外可见，更新 `<簇>/status/infinisecurity.md`。
+- 本次会话中达成的跨项目共识必须已落盘到 InfiniCenter（decision / contract /
+  inbox / status 之一），否则视为不存在。
