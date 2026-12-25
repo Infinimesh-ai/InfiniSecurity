@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "infinicenter": {
+      "command": "sh",
+      "args": [
+        "-c",
+        "exec \"$HOME/.config/infinicenter/center\" mcp InfiniSecurity"
+      ]
+    }
+  }
+}
