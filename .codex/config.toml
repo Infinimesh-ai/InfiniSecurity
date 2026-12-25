@@ -1,0 +1,18 @@
+# InfiniCenter 平台接入（项目需要被 Codex 信任才会读取本文件）。
+# 令牌不在这里：~/.config/infinicenter/tokens/InfiniSecurity
+
+[mcp_servers.infinicenter]
+command = "sh"
+args = ["-c", "exec \"$HOME/.config/infinicenter/center\" mcp InfiniSecurity"]
+
+[[hooks.SessionStart]]
+[[hooks.SessionStart.hooks]]
+type = "command"
+command = "\"$HOME/.config/infinicenter/center\" todo InfiniSecurity"
+timeout = 15
+
+[[hooks.UserPromptSubmit]]
+[[hooks.UserPromptSubmit.hooks]]
+type = "command"
+command = "\"$HOME/.config/infinicenter/center\" news InfiniSecurity"
+timeout = 15

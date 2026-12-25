@@ -1,0 +1,29 @@
+{
+  "enabledMcpjsonServers": [
+    "infinicenter"
+  ],
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "\"$HOME/.config/infinicenter/center\" todo InfiniSecurity"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "\"$HOME/.config/infinicenter/center\" news InfiniSecurity"
+          }
+        ]
+      }
+    ]
+  }
+}
